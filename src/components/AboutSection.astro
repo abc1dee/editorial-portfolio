@@ -2,67 +2,20 @@
 /* AboutSection.astro — High-end editorial profile & technical background section */
 const skillGroups = [
   {
-    category: "Mobile & Frontend",
-    skills: ["React Native", "Expo", "Vue 3", "Nuxt 3", "TypeScript", "Tailwind CSS"],
+    category: "Machine Learning & AI",
+    skills: ["TensorFlow", "OpenCV", "Deep Learning", "Computer Vision", "NVIDIA NIM"],
   },
   {
-    category: "Backend & Systems",
-    skills: ["Python", "FastAPI", "Node.js", "Laravel 12", "REST APIs", "OAuth2 / OIDC"],
+    category: "Languages",
+    skills: ["Python", "JavaScript", "TypeScript", "C#", "C++", "SQL", "PHP"],
   },
   {
-    category: "Databases & Cloud",
-    skills: ["PostgreSQL", "Supabase", "MySQL", "Google Cloud Platform", "Prisma"],
-  },
-];
-
-const principles = [
-  {
-    num: "01",
-    title: "Problem First",
-    desc: "Understanding the domain, architecture, and edge cases before writing a line of code.",
+    category: "Frameworks & Databases",
+    skills: ["React", "React Native", "Expo", "Vue 3", "Nuxt 3", "Inertia.js", "Laravel 12", "Flask", "ASP.NET", "Tailwind CSS", "MySQL", "PostgreSQL", "Supabase"],
   },
   {
-    num: "02",
-    title: "System Integrity",
-    desc: "Strict type safety, database transactional integrity, and maintainable schemas.",
-  },
-  {
-    num: "03",
-    title: "Tactile Experience",
-    desc: "Snappy, high-contrast, and intuitive interfaces with intentional user feedback.",
-  },
-];
-
-const umnPitch = {
-  src: "/images/volunteer/pitch.jpg",
-  alt: "Team pitching the vertical moving parking solution on stage at UMN Sustainability Immersion Program 2026",
-  caption: "Winning pitch presentation — UMN Sustainability Immersion Program 2026",
-};
-
-const umnDocs = [
-  {
-    src: "/images/volunteer/doc-1.jpg",
-    alt: "Delegates group photo in traditional attire at UMN Sustainability Immersion Program 2026",
-    caption: "Delegates — UMN SIP 2026",
-    position: "object-[50%_65%]",
-  },
-  {
-    src: "/images/volunteer/doc-2.jpg",
-    alt: "Evening cohort group photo at UMN Sustainability Immersion Program 2026",
-    caption: "Evening gathering — UMN SIP 2026",
-    position: "object-center",
-  },
-  {
-    src: "/images/volunteer/doc-3.jpg",
-    alt: "Cohort group photo at North Sumatra pavilion during UMN SIP 2026",
-    caption: "Cultural visit — North Sumatra Pavilion",
-    position: "object-center",
-  },
-  {
-    src: "/images/volunteer/doc-4.jpg",
-    alt: "Participant group photo on campus during UMN SIP 2026",
-    caption: "Program participants — UMN SIP 2026",
-    position: "object-center",
+    category: "Security & Tools",
+    skills: ["Git", "REST APIs", "OAuth2 / OIDC SSO", "2FA (TOTP)", "RBAC", "Google Cloud"],
   },
 ];
 ---
@@ -88,8 +41,39 @@ const umnDocs = [
     class="reveal reveal-delay-1 w-full bg-neutral-50/70 border border-neutral-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs"
   >
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <!-- Left Column: Personal Context, Philosophy & Quick Links -->
+      <!-- Left Column: Education, Experience, Nickname & Quick Links -->
       <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Education & Honors Card -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
+          <div class="flex items-center gap-2 mb-3 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+            <span class="text-neutral-900">✦</span> EDUCATION &amp; HONORS
+          </div>
+          <h3 class="text-sm sm:text-base font-black uppercase tracking-tight text-neutral-900">
+            B.S. in Computer Science
+          </h3>
+          <p class="text-xs font-mono text-neutral-500 mt-0.5 mb-3">
+            Mapúa Malayan Colleges Laguna · Aug 2022 – Dec 2026
+          </p>
+          <ul class="space-y-1.5 text-xs text-neutral-600 leading-relaxed font-light list-disc pl-4">
+            <li>Dean's Lister (2022–2026)</li>
+            <li>Iskolar ng Laguna Provincial Scholar (2024–2026)</li>
+            <li>BPI DataWave Data Science Competition &amp; JPCS Member</li>
+          </ul>
+        </div>
+
+        <!-- Additional Experience Card -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
+          <div class="flex items-center gap-2 mb-3 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
+            <span class="text-neutral-900">✦</span> FREELANCE EXPERIENCE
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-tight text-neutral-900">
+            Software Developer · JLR Company
+          </h3>
+          <p class="text-xs text-neutral-600 leading-relaxed font-light mt-1.5">
+            Developed an Inventory &amp; Order Management System with <strong class="text-neutral-900 font-semibold font-sans">C# ASP.NET &amp; SQL</strong>, featuring secure authentication, shopping cart, and real-time admin analytics.
+          </p>
+        </div>
+
         <!-- Nickname Origin Story Callout -->
         <div class="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
           <div class="flex items-center gap-2 mb-2.5 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
@@ -98,28 +82,6 @@ const umnDocs = [
           <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed font-light">
             Most people call me <strong class="text-neutral-950 font-semibold font-sans">Deo</strong>. The moniker originated back in grade school when a teacher misread <strong class="text-neutral-950 font-semibold font-sans">"Abcdee"</strong> due to my notoriously poor handwriting — and it has proudly stuck with me ever since!
           </p>
-        </div>
-
-        <!-- Core Engineering Principles -->
-        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200 shadow-2xs">
-          <div class="flex items-center gap-2 mb-4 text-xs font-mono font-bold uppercase tracking-wider text-neutral-500">
-            <span class="text-neutral-900">✦</span> CORE PRINCIPLES
-          </div>
-          <div class="space-y-4">
-            {principles.map((item) => (
-              <div class="flex items-start gap-3">
-                <span class="text-[11px] font-mono text-neutral-400 font-bold mt-0.5">{item.num}.</span>
-                <div>
-                  <h4 class="text-xs sm:text-sm font-bold uppercase tracking-tight text-neutral-900">
-                    {item.title}
-                  </h4>
-                  <p class="text-xs text-neutral-600 leading-relaxed font-light mt-0.5">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
         <!-- Social Action Buttons -->
@@ -156,13 +118,13 @@ const umnDocs = [
         <!-- Biography Text -->
         <div class="space-y-4 text-neutral-700 text-sm sm:text-base leading-relaxed font-light">
           <p>
-            Hi, I'm <strong class="text-neutral-900 font-semibold font-sans">Abcdee Glorioso</strong>. I am a full-stack and systems engineer dedicated to building high-performance applications — from intuitive mobile interfaces to scalable, resilient backends and distributed architectures.
+            Hi, I'm <strong class="text-neutral-900 font-semibold font-sans">Clarence Abcdee M. Glorioso</strong> — a Computer Science graduate specializing in <strong class="text-neutral-900 font-semibold font-sans">machine learning and full-stack development</strong>.
           </p>
           <p>
-            I care deeply about clean system design, database integrity, and premium user experiences. Whether developing real-time personal finance apps with predictive ML models or engineering 15-module enterprise HRIS suites with biometric webcam verifications, I approach every challenge by dissecting the underlying constraints first.
+            I build end-to-end systems that combine intelligent models with dependable engineering — from computer vision apps using TensorFlow and OpenCV to a 15-module enterprise HRIS (BeeConnected) developed during my 480-hour software engineering internship at PurpleBug Inc. with Laravel, Vue, and Inertia.js.
           </p>
           <p>
-            When I'm not coding, you'll find me exploring time-series algorithms, experimenting with predictive models, and dissecting distributed system architectures. I am continuously seeking opportunities to build impactful software alongside ambitious engineering teams.
+            I care deeply about clean architecture, database integrity, and intuitive user experiences. Currently based in <strong class="text-neutral-900 font-semibold font-sans">Dubai, UAE</strong>, I'm actively seeking entry-level software engineering or machine learning roles where I can contribute to high-impact teams.
           </p>
         </div>
 
@@ -198,7 +160,7 @@ const umnDocs = [
         <!-- Bottom Quick Stats Strip -->
         <div class="grid grid-cols-3 gap-3 py-3 px-4 rounded-xl bg-white border border-neutral-200 font-mono text-center shadow-2xs">
           <div>
-            <span class="block text-xs sm:text-sm font-bold text-neutral-900">Full-Stack</span>
+            <span class="block text-xs sm:text-sm font-bold text-neutral-900">ML &amp; Full-Stack</span>
             <span class="text-[10px] text-neutral-400 uppercase tracking-wider block">Specialization</span>
           </div>
           <div class="border-x border-neutral-100">
@@ -206,180 +168,11 @@ const umnDocs = [
             <span class="text-[10px] text-neutral-400 uppercase tracking-wider block">Practicum Completed</span>
           </div>
           <div>
-            <span class="block text-xs sm:text-sm font-bold text-neutral-900">Manila, PH</span>
-            <span class="text-[10px] text-neutral-400 uppercase tracking-wider block">Base (GMT+8)</span>
+            <span class="block text-xs sm:text-sm font-bold text-neutral-900">Dubai, UAE</span>
+            <span class="text-[10px] text-neutral-400 uppercase tracking-wider block">Current Base</span>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- International Immersion & Pitch Highlight (Compact Beyond Engineering Feature) -->
-  <div
-    id="umn-sip"
-    class="reveal reveal-delay-2 mt-6 sm:mt-8 w-full bg-neutral-50/70 border border-neutral-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xs"
-  >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-      <!-- Featured Pitch Photo -->
-      <div class="lg:col-span-7">
-        <button
-          type="button"
-          data-lightbox-src={umnPitch.src}
-          data-lightbox-alt={umnPitch.alt}
-          data-lightbox-caption={umnPitch.caption}
-          class="umn-photo-trigger group relative block w-full aspect-[3/2] rounded-2xl overflow-hidden border border-neutral-200/90 bg-neutral-100 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer focus-ring text-left"
-          aria-label="Enlarge winning pitch photo"
-        >
-          <img
-            src={umnPitch.src}
-            alt={umnPitch.alt}
-            class="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            loading="lazy"
-          />
-          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-xs">
-            <span class="text-[10px] sm:text-[11px] font-mono font-semibold text-neutral-800 uppercase tracking-wider truncate">
-              Main Highlight · Pitch Presentation
-            </span>
-            <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider shrink-0">
-              Click to view ↗
-            </span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Pitch Story & Metadata -->
-      <div class="lg:col-span-5 flex flex-col justify-center">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border border-emerald-200 bg-emerald-50 text-emerald-800">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            Pitch Winner
-          </span>
-          <span class="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">
-            Jul 2026
-          </span>
-        </div>
-
-        <h3 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#111827] leading-tight mb-1.5">
-          UMN Sustainability Immersion Program
-        </h3>
-        <p class="text-xs font-mono text-neutral-500 italic tracking-wide mb-4">
-          Universitas Multimedia Nusantara · International Program
-        </p>
-
-        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light mb-5">
-          Challenged to pitch a startup solution addressing an environmental concern, our team designed a <strong class="text-neutral-900 font-semibold font-sans">vertically built, moving parking system</strong> to reduce urban ground-space footprint and congestion — and won the pitch competition.
-        </p>
-
-        <div class="flex flex-wrap gap-1.5">
-          {["Startup Pitch", "Sustainability", "Vertical Parking Concept", "Team Collaboration"].map((tag) => (
-            <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-white border border-neutral-200 text-neutral-700">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <!-- Added Documentation Strip -->
-    <div class="mt-7 pt-6 border-t border-neutral-200/80">
-      <div class="flex items-center justify-between mb-3.5">
-        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-          [ // DOCUMENTATION ]
-        </span>
-        <span class="font-mono text-[10px] text-neutral-400 uppercase tracking-wider">
-          {umnDocs.length} photos
-        </span>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {umnDocs.map((photo) => (
-          <button
-            type="button"
-            data-lightbox-src={photo.src}
-            data-lightbox-alt={photo.alt}
-            data-lightbox-caption={photo.caption}
-            class="umn-photo-trigger group relative aspect-[4/3] w-full rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer focus-ring"
-            aria-label={`View photo: ${photo.caption}`}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              class={`w-full h-full object-cover ${photo.position} transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
-              loading="lazy"
-            />
-          </button>
-        ))}
       </div>
     </div>
   </div>
 </section>
-
-<!-- Lightweight Photo Lightbox Modal -->
-<div
-  id="umn-lightbox"
-  class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 p-4 sm:p-6"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Program photo preview"
->
-  <button
-    type="button"
-    id="umn-lightbox-close"
-    aria-label="Close photo preview"
-    class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-neutral-900 border border-neutral-200 flex items-center justify-center hover:bg-white transition-colors cursor-pointer shadow-md focus-ring"
-  >
-    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  </button>
-  <figure class="max-w-5xl w-full flex flex-col items-center gap-3">
-    <img
-      id="umn-lightbox-img"
-      src=""
-      alt=""
-      class="max-h-[82vh] w-auto max-w-full rounded-2xl object-contain bg-neutral-900 shadow-2xl"
-    />
-    <figcaption id="umn-lightbox-caption" class="text-xs font-mono text-white/85 text-center tracking-wide"></figcaption>
-  </figure>
-</div>
-
-<script>
-  const lightbox = document.getElementById("umn-lightbox");
-  const lightboxImg = document.getElementById("umn-lightbox-img") as HTMLImageElement | null;
-  const lightboxCaption = document.getElementById("umn-lightbox-caption");
-  const closeBtn = document.getElementById("umn-lightbox-close");
-  const triggers = document.querySelectorAll<HTMLButtonElement>(".umn-photo-trigger");
-
-  function openLightbox(src: string, alt: string, caption: string) {
-    if (!lightbox || !lightboxImg || !lightboxCaption) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = alt;
-    lightboxCaption.textContent = caption;
-    lightbox.classList.remove("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    if (!lightbox || !lightboxImg) return;
-    lightbox.classList.add("opacity-0", "pointer-events-none");
-    document.body.style.overflow = "";
-    lightboxImg.src = "";
-  }
-
-  triggers.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openLightbox(
-        btn.dataset.lightboxSrc || "",
-        btn.dataset.lightboxAlt || "",
-        btn.dataset.lightboxCaption || ""
-      );
-    });
-  });
-
-  closeBtn?.addEventListener("click", closeLightbox);
-  lightbox?.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
-</script>

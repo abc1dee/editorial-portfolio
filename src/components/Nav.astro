@@ -3,8 +3,9 @@ const navLinks = [
   { num: "01", label: "WORK", href: "/#projects" },
   { num: "02", label: "PRACTICUM", href: "/#practicum" },
   { num: "03", label: "ABOUT", href: "/#about" },
-  { num: "04", label: "CREDENTIALS", href: "/#certifications" },
-  { num: "05", label: "CONTACT", href: "/#contact" },
+  { num: "04", label: "VOLUNTEERING", href: "/#volunteering" },
+  { num: "05", label: "CREDENTIALS", href: "/#certifications" },
+  { num: "06", label: "CONTACT", href: "/#contact" },
 ];
 ---
 
@@ -23,12 +24,12 @@ const navLinks = [
     </a>
 
     <!-- Desktop Nav Links -->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden md:flex items-center gap-4 lg:gap-6">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="group text-[11px] font-mono tracking-widest text-text-secondary hover:text-text-primary transition-colors focus-ring flex items-center gap-1.5"
+            class="group text-[11px] font-mono tracking-widest text-text-secondary hover:text-text-primary transition-colors focus-ring flex items-center gap-1.5 whitespace-nowrap"
           >
             <span class="text-text-muted group-hover:text-text-primary transition-colors">{link.num}.</span>
             <span class="underline-slide">{link.label}</span>
@@ -38,7 +39,7 @@ const navLinks = [
       <a
         href="#contact"
         id="nav-cta"
-        class="px-5 py-2.5 text-[11px] font-mono tracking-widest uppercase border border-border bg-text-primary text-bg-primary hover:bg-bg-primary hover:text-text-primary transition-all duration-300 focus-ring"
+        class="px-5 py-2.5 text-[11px] font-mono tracking-widest uppercase border border-border bg-text-primary text-bg-primary hover:bg-bg-primary hover:text-text-primary transition-all duration-300 focus-ring whitespace-nowrap shrink-0"
       >
         Let's Talk
       </a>
