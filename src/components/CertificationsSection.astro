@@ -1,178 +1,626 @@
 ---
-/* CertificationsSection.astro — Google Cloud Credentials Showcase with Certificate Image Support */
+/* CertificationsSection.astro — Responsive Credentials Showcase
+ *
+ * Manual certificate image folder: public/images/credentials/
+ * To enable an image for any entry below, save the file in
+ * public/images/credentials/ using the exact filename noted in
+ * its comment and set `image: "/images/credentials/<filename>"`.
+ */
+
 interface Certification {
   id: string;
   title: string;
-  provider: string;
-  category: string;
-  badgeId: string;
-  description: string;
-  image?: string; // Path to certification image (e.g. "/images/credentials/network-cert.png")
-  skills: string[];
-  issuedBy: string;
+  issuer: string;
+  issuerGroup: "Google" | "Wadhwani Foundation" | "IBM" | "UMN";
+  date?: string;
+  credentialId?: string;
+  url?: string;
+  image?: string;
+  expectedImage?: string; // Reference filename to place in public/images/credentials/
+  category?: string;
+  description?: string;
+  skills?: string[];
 }
 
 const certifications: Certification[] = [
+  // =========================================================================
+  // GOOGLE — Existing site entries enriched with CSV / Google Skills data
+  // =========================================================================
   {
     id: "gcp-network",
     title: "Build a Secure Google Cloud Network",
-    provider: "Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
     category: "Networking & Security",
-    badgeId: "GCP-SEC-NET-01",
-    description: "Hands-on verification of VPC networking, custom firewall configuration, network threat mitigation, multi-region load balancing, and private service access.",
+    date: "Jul 11, 2024",
+    credentialId: "9813579",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9813579",
+    image: "/images/credentials/gcp-secure-network.png",
+    description:
+      "Hands-on verification of VPC networking, custom firewall configuration, network threat mitigation, multi-region load balancing, and private service access.",
     skills: ["VPC Peering", "Cloud Armor", "Firewall Rules", "Private Google Access"],
-    issuedBy: "Google Cloud Skills Boost",
-    image: "", // Set image path here when available (e.g. "/images/credentials/gcp-network.png")
   },
   {
     id: "gcp-app-dev",
     title: "Set Up an App Dev Environment on Google Cloud",
-    provider: "Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
     category: "DevOps & Cloud Orchestration",
-    badgeId: "GCP-APP-DEV-02",
-    description: "Covers configuring deployment environments, deploying containerized microservices, GKE cluster orchestration, IAM least-privilege, and Cloud SQL integrations.",
+    date: "Jul 11, 2024",
+    credentialId: "9816215",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9816215",
+    image: "/images/credentials/gcp-app-dev-env.png",
+    description:
+      "Covers configuring deployment environments, deploying containerized microservices, GKE cluster orchestration, IAM least-privilege, and Cloud SQL integrations.",
     skills: ["GKE Clusters", "Cloud SQL", "Artifact Registry", "IAM Security"],
-    issuedBy: "Google Cloud Skills Boost",
-    image: "", // Set image path here when available
   },
   {
     id: "gcp-ml",
     title: "Prepare Data for ML APIs on Google Cloud",
-    provider: "Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
     category: "Data Engineering & AI",
-    badgeId: "GCP-DATA-ML-03",
-    description: "Covers data engineering pipelines, feature selection, data cleaning in BigQuery, and utilizing pre-trained Google Cloud ML APIs for vision, translation, and NLP.",
+    date: "Jul 12, 2024",
+    credentialId: "9816802",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9816802",
+    image: "/images/credentials/gcp-prepare-data-ml-apis.png",
+    description:
+      "Covers data engineering pipelines, feature selection, data cleaning in BigQuery, and utilizing pre-trained Google Cloud ML APIs for vision, translation, and NLP.",
     skills: ["BigQuery", "Data Pipelines", "Vertex AI / ML APIs", "Feature Engineering"],
-    issuedBy: "Google Cloud Skills Boost",
-    image: "", // Set image path here when available
   },
   {
     id: "gcp-load-balancer",
     title: "Implement Load Balancing on Compute Engine",
-    provider: "Google Cloud",
+    issuer: "Google Cloud",
+    issuerGroup: "Google",
     category: "Infrastructure & Scalability",
-    badgeId: "GCP-INFRA-LB-04",
-    description: "Focuses on configuring Global HTTPS, TCP, and UDP load balancers, setting up URL maps, SSL offloading, target proxies, and health check monitoring.",
+    // Not in Certifications.csv — add date, credentialId, url, and image manually if available
+    image: "",
+    expectedImage: "/images/credentials/gcp-load-balancing.png",
+    description:
+      "Focuses on configuring Global HTTPS, TCP, and UDP load balancers, setting up URL maps, SSL offloading, target proxies, and health check monitoring.",
     skills: ["HTTPS Load Balancing", "Compute Engine", "SSL Certificates", "Health Checks"],
-    issuedBy: "Google Cloud Skills Boost",
-    image: "", // Set image path here when available
+  },
+
+  // =========================================================================
+  // GOOGLE — Added from Certifications.csv
+  // =========================================================================
+  {
+    id: "gcp-intro-gen-ai",
+    title: "Introduction to Generative AI",
+    issuer: "Google",
+    issuerGroup: "Google",
+    date: "Jun 13, 2024",
+    credentialId: "9433483",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9433483",
+    image: "/images/credentials/gcp-intro-gen-ai.png",
+  },
+  {
+    id: "gcp-foundations-infrastructure",
+    title: "Google Cloud Computing Foundations: Infrastructure in Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
+    date: "Jun 13, 2024",
+    credentialId: "9440446",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9440446",
+    image: "/images/credentials/gcp-foundations-infrastructure.png",
+  },
+  {
+    id: "gcp-foundations-fundamentals",
+    title: "Google Cloud Computing Foundations: Cloud Computing Fundamentals",
+    issuer: "Google",
+    issuerGroup: "Google",
+    date: "Jun 13, 2024",
+    credentialId: "9441265",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9441265",
+    image: "/images/credentials/gcp-foundations-fundamentals.png",
+  },
+  {
+    id: "gcp-foundations-networking-security",
+    title: "Google Cloud Computing Foundations: Networking & Security in Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
+    date: "Jun 13, 2024",
+    credentialId: "9442138",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9442138",
+    image: "/images/credentials/gcp-foundations-networking-security.png",
+  },
+  {
+    id: "gcp-foundations-data-ml-ai",
+    title: "Google Cloud Computing Foundations: Data, ML, and AI in Google Cloud",
+    issuer: "Google",
+    issuerGroup: "Google",
+    date: "Jun 14, 2024",
+    credentialId: "9453961",
+    url: "https://www.skills.google/public_profiles/d3832ebb-d28a-426e-805f-db2c8a134288/badges/9453961",
+    image: "/images/credentials/gcp-foundations-data-ml-ai.png",
+  },
+
+  // =========================================================================
+  // IBM — Added from Certifications.csv (missing credential ID, URL, image)
+  // =========================================================================
+  {
+    id: "ibm-ai-developer",
+    title: "IBM AI Developer",
+    issuer: "IBM",
+    issuerGroup: "IBM",
+    date: "Jul 2026",
+    image: "",
+    expectedImage: "/images/credentials/ibm-ai-developer.png",
+  },
+
+  // =========================================================================
+  // WADHWANI FOUNDATION — Added from Certifications.csv
+  // =========================================================================
+  {
+    id: "wadhwani-effective-speaking",
+    title: "Effective Speaking and Listening Skills (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Jul 28, 2026", // Verified via Wadhwani certificate record (CSV listed Oct 2026)
+    credentialId: "6a67b05a9ca40b8cfd85d58f",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6a67b05a9ca40b8cfd85d58f",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-effective-speaking-and-listening.png",
+  },
+  {
+    id: "wadhwani-online-communication-data-security",
+    title: "Online Communication And Data Security (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Jul 28, 2026", // Verified via Wadhwani certificate record (CSV listed Oct 2026)
+    credentialId: "6a67b28b9ca40b8cfd85d80f",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6a67b28b9ca40b8cfd85d80f",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-online-communication-data-security.png",
+  },
+  {
+    id: "wadhwani-impactful-writing",
+    title: "Impactful Writing Skills (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 16, 2026",
+    credentialId: "6ad10eda28d7cd24ec8b6a9f",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad10eda28d7cd24ec8b6a9f",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-impactful-writing-skills.png",
+  },
+  {
+    id: "wadhwani-self-presentation",
+    title: "Self-Presentation (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 16, 2026",
+    credentialId: "6ad11156f7be87215466f86b",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad11156f7be87215466f86b",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-self-presentation.png",
+  },
+  {
+    id: "wadhwani-self-management",
+    title: "Self-Management (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 16, 2026",
+    credentialId: "6ad19bbdb14b60e6f0157a30",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad19bbdb14b60e6f0157a30",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-self-management.png",
+  },
+  {
+    id: "wadhwani-interpersonal-skills",
+    title: "Interpersonal Skills (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 16, 2026",
+    credentialId: "6ad19d4528d7cd24ec8b98f9",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad19d4528d7cd24ec8b98f9",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-interpersonal-skills.png",
+  },
+  {
+    id: "wadhwani-customer-centricity",
+    title: "Customer Centricity (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 18, 2026",
+    credentialId: "6ad4e5d753737975de58826f",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad4e5d753737975de58826f",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-customer-centricity.png",
+  },
+  {
+    id: "wadhwani-problem-solving",
+    title: "Problem Solving And Innovation (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 19, 2026",
+    credentialId: "6ad57744bc3db61bd851cf88",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad57744bc3db61bd851cf88",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-problem-solving-and-innovation.png",
+  },
+  {
+    id: "wadhwani-work-productivity",
+    title: "Work Productivity Tools (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 19, 2026",
+    credentialId: "6ad5780ef7be872154696340",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad5780ef7be872154696340",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-work-productivity-tools.png",
+  },
+  {
+    id: "wadhwani-professionalism",
+    title: "Professionalism (US English)",
+    issuer: "Wadhwani Foundation",
+    issuerGroup: "Wadhwani Foundation",
+    date: "Oct 19, 2026",
+    credentialId: "6ad578fc28d7cd24ec8ddef5",
+    url: "https://web.certificate.wfglobal.org/en/certificate?certificateId=6ad578fc28d7cd24ec8ddef5",
+    image: "",
+    expectedImage: "/images/credentials/wadhwani-professionalism.png",
+  },
+
+  // =========================================================================
+  // UNIVERSITAS MULTIMEDIA NUSANTARA — Added from Certifications.csv
+  // =========================================================================
+  {
+    id: "umn-sustainability-immersion-2026",
+    title: "UMN Sustainability Immersion Program 2026 (Certificate of Participation)",
+    issuer: "Universitas Multimedia Nusantara",
+    issuerGroup: "UMN",
+    date: "Jul 2026",
+    image: "",
+    expectedImage: "/images/credentials/umn-sustainability-immersion-2026.png",
+  },
+];
+
+const issuerAccent: Record<Certification["issuerGroup"], string> = {
+  Google: "bg-[#4285F4]",
+  IBM: "bg-[#0F62FE]",
+  "Wadhwani Foundation": "bg-[#D97706]",
+  UMN: "bg-[#059669]",
+};
+
+const filterGroups = [
+  { key: "All", label: "All", count: certifications.length },
+  {
+    key: "Google",
+    label: "Google",
+    count: certifications.filter((c) => c.issuerGroup === "Google").length,
+  },
+  {
+    key: "Wadhwani Foundation",
+    label: "Wadhwani Foundation",
+    count: certifications.filter((c) => c.issuerGroup === "Wadhwani Foundation").length,
+  },
+  {
+    key: "IBM",
+    label: "IBM",
+    count: certifications.filter((c) => c.issuerGroup === "IBM").length,
+  },
+  {
+    key: "UMN",
+    label: "UMN",
+    count: certifications.filter((c) => c.issuerGroup === "UMN").length,
   },
 ];
 ---
 
 <section id="certifications" class="border-b border-border p-6 sm:p-10 lg:p-12 bg-white">
   <!-- Section Header -->
-  <div class="mb-8 sm:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-neutral-200">
+  <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-neutral-200">
     <div>
       <div class="reveal font-mono text-[11px] text-neutral-500 tracking-widest mb-3 flex items-center gap-2">
-        <span class="text-neutral-900 font-bold">04.</span> CREDENTIALS // VERIFIED PLATFORM BADGES
+        <span class="text-neutral-900 font-bold">04.</span> CREDENTIALS // VERIFIED CERTIFICATES &amp; BADGES
       </div>
       <h2 class="reveal reveal-delay-1 text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#111827]">
-        Cloud & Systems Certifications
+        Certifications &amp; Credentials
       </h2>
     </div>
     <p class="reveal reveal-delay-2 text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal max-w-sm">
-      Hands-on technical certifications and skill badges verified on Google Cloud Platform.
+      {certifications.length} badges and certificates across Google, IBM, Wadhwani Foundation, and Universitas Multimedia Nusantara.
     </p>
   </div>
 
-  <!-- Credentials 2-Column Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-    {certifications.map((cert, i) => (
-      <div
-        class={`reveal reveal-delay-${Math.min(i + 1, 4)} group relative flex flex-col justify-between bg-neutral-50/70 hover:bg-neutral-50 border border-neutral-200 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden`}
+  <!-- Filter Pills & Carousel Controls -->
+  <div class="reveal reveal-delay-2 flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+    <div
+      class="flex flex-wrap items-center gap-2"
+      role="tablist"
+      aria-label="Filter certifications by issuer"
+    >
+      {filterGroups.map((group, idx) => (
+        <button
+          type="button"
+          data-cert-filter={group.key}
+          role="tab"
+          aria-selected={idx === 0 ? "true" : "false"}
+          class={`cert-filter-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border transition-all duration-200 cursor-pointer focus-ring ${
+            idx === 0
+              ? "bg-neutral-900 border-neutral-900 text-white"
+              : "bg-white border-neutral-200 text-neutral-700 hover:border-neutral-900 hover:text-neutral-900"
+          }`}
+        >
+          <span>{group.label}</span>
+          <span
+            class={`cert-filter-count text-[10px] px-1.5 py-0.5 rounded-full ${
+              idx === 0 ? "bg-white/20 text-white" : "bg-neutral-100 text-neutral-500"
+            }`}
+          >
+            {group.count}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Range Indicator & Prev/Next Controls -->
+    <div class="flex items-center gap-3 shrink-0 self-end lg:self-auto">
+      <span id="cert-range-label" class="text-[11px] font-mono text-neutral-500 uppercase tracking-wider whitespace-nowrap">
+        1–3 of {certifications.length}
+      </span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="cert-prev-btn"
+          aria-label="Previous certificates"
+          class="w-9 h-9 rounded-full border border-neutral-200 bg-white text-neutral-800 flex items-center justify-center hover:border-neutral-900 hover:bg-neutral-900 hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-neutral-800 disabled:hover:border-neutral-200 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer shadow-2xs focus-ring"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="cert-next-btn"
+          aria-label="Next certificates"
+          class="w-9 h-9 rounded-full border border-neutral-200 bg-white text-neutral-800 flex items-center justify-center hover:border-neutral-900 hover:bg-neutral-900 hover:text-white disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-neutral-800 disabled:hover:border-neutral-200 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer shadow-2xs focus-ring"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal Scrollable Carousel (1 mobile / 2 tablet / 3 desktop visible) -->
+  <div
+    id="cert-carousel"
+    class="cert-carousel reveal reveal-delay-3 flex overflow-x-auto gap-5 sm:gap-6 snap-x snap-mandatory scroll-smooth pb-4"
+  >
+    {certifications.map((cert) => (
+      <article
+        data-issuer={cert.issuerGroup}
+        class="cert-card shrink-0 snap-start w-[88%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] group relative flex flex-col justify-between bg-neutral-50/70 hover:bg-neutral-50 border border-neutral-200 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden"
       >
         <div>
-          <!-- Certificate Visual Frame (Displays uploaded certificate image or modern verified seal) -->
-          <div
-            class="relative aspect-[16/9] w-full rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200/90 bg-white shadow-2xs group-hover:shadow-md transition-all duration-300 flex items-center justify-center p-3 mb-6"
-          >
+          <!-- Certificate Image Frame -->
+          <div class="relative aspect-[16/10] w-full rounded-xl overflow-hidden border border-neutral-200/90 bg-white shadow-2xs group-hover:shadow-md transition-all duration-300 flex items-center justify-center p-2.5 mb-5">
             {cert.image ? (
               <img
                 src={cert.image}
-                alt={`${cert.title} Certificate`}
-                class="w-full h-full object-cover rounded-lg shadow-2xs transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                alt={`${cert.title} certificate`}
+                class="w-full h-full object-contain rounded-lg transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 loading="lazy"
               />
             ) : (
-              <!-- Editorial Verified Certificate Badge Frame Placeholder -->
               <div class="relative w-full h-full rounded-lg bg-gradient-to-br from-neutral-50 via-white to-neutral-100 flex flex-col items-center justify-center p-4 border border-dashed border-neutral-200 text-center select-none">
-                <!-- Google Cloud 4-Color Accent Bar -->
-                <div class="absolute top-0 inset-x-0 h-1 flex">
-                  <span class="flex-1 bg-[#4285F4]"></span>
-                  <span class="flex-1 bg-[#EA4335]"></span>
-                  <span class="flex-1 bg-[#FBBC05]"></span>
-                  <span class="flex-1 bg-[#34A853]"></span>
-                </div>
+                {cert.issuerGroup === "Google" ? (
+                  <div class="absolute top-0 inset-x-0 h-1 flex">
+                    <span class="flex-1 bg-[#4285F4]"></span>
+                    <span class="flex-1 bg-[#EA4335]"></span>
+                    <span class="flex-1 bg-[#FBBC05]"></span>
+                    <span class="flex-1 bg-[#34A853]"></span>
+                  </div>
+                ) : (
+                  <div class={`absolute top-0 inset-x-0 h-1 ${issuerAccent[cert.issuerGroup]}`}></div>
+                )}
 
-                <!-- GCP Emblem Icon -->
-                <div class="w-10 h-10 rounded-xl bg-white border border-neutral-200 shadow-2xs flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
-                  <svg class="w-5 h-5 text-neutral-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+                <div class="w-9 h-9 rounded-lg bg-white border border-neutral-200 shadow-2xs flex items-center justify-center mb-2">
+                  <svg class="w-4 h-4 text-neutral-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
                   </svg>
                 </div>
 
-                <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-700">
-                  {cert.provider} Verified Skill Badge
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-700 leading-tight">
+                  {cert.issuer}
                 </span>
-                <span class="text-[9px] font-mono text-neutral-400 uppercase tracking-wider mt-0.5">
-                  ID: {cert.badgeId}
+                <span class="text-[9px] font-mono text-neutral-400 uppercase tracking-wider mt-1">
+                  Image pending
                 </span>
-
-                <!-- Subtle Stamp -->
-                <div class="absolute bottom-2 right-2.5 px-2 py-0.5 rounded-full bg-white/90 border border-neutral-200 text-[8px] font-mono uppercase tracking-wider text-neutral-500 shadow-2xs">
-                  CERTIFICATE READY
-                </div>
               </div>
             )}
           </div>
 
-          <!-- Card Header & Metadata -->
-          <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider mb-2.5">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-neutral-200 text-neutral-800 font-bold shadow-2xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#4285F4]"></span>
-              {cert.provider}
+          <!-- Issuer & Date Row -->
+          <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider mb-2.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-neutral-200 text-neutral-800 font-bold shadow-2xs truncate">
+              <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${issuerAccent[cert.issuerGroup]}`}></span>
+              <span class="truncate">{cert.issuer}</span>
             </span>
-            <span class="text-neutral-400 font-semibold">
-              {cert.category}
-            </span>
+            {cert.date && (
+              <span class="text-neutral-500 font-medium whitespace-nowrap shrink-0">
+                {cert.date}
+              </span>
+            )}
           </div>
 
           <!-- Title -->
-          <h3 class="text-lg sm:text-xl font-black uppercase tracking-tight text-[#111827] mb-2 group-hover:text-black transition-colors">
+          <h3 class="text-sm sm:text-base font-black uppercase tracking-tight text-[#111827] leading-snug mb-2 group-hover:text-black transition-colors">
             {cert.title}
           </h3>
 
-          <!-- Description -->
-          <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed font-light mb-5">
-            {cert.description}
-          </p>
+          <!-- Existing Descriptions (not fabricated for new entries) -->
+          {cert.description && (
+            <p class="text-xs text-neutral-600 leading-relaxed font-light mb-3">
+              {cert.description}
+            </p>
+          )}
 
-          <!-- Competency Pills -->
-          <div class="flex flex-wrap gap-1.5 mb-6">
-            {cert.skills.map((skill) => (
-              <span class="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white border border-neutral-200 text-neutral-700">
-                {skill}
-              </span>
-            ))}
-          </div>
+          <!-- Credential ID (only shown when actually present) -->
+          {cert.credentialId && (
+            <p class="text-[10px] font-mono text-neutral-500 mb-3 break-all">
+              ID: <span class="text-neutral-800 font-semibold">{cert.credentialId}</span>
+            </p>
+          )}
+
+          <!-- Existing Skills (not fabricated for new entries) -->
+          {cert.skills && cert.skills.length > 0 && (
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              {cert.skills.map((skill) => (
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white border border-neutral-200 text-neutral-700">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
-        <!-- Footer / Verification Status -->
-        <div class="pt-4 border-t border-neutral-200/80 flex items-center justify-between mt-auto">
-          <div class="flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 font-medium">
-            <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
-            </svg>
-            <span>Verified Badge</span>
-          </div>
+        <!-- Card Footer -->
+        <div class="pt-3.5 border-t border-neutral-200/80 flex items-center justify-between gap-2 mt-4">
+          {cert.url ? (
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-emerald-700 font-medium whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+              </svg>
+              <span>Verified</span>
+            </div>
+          ) : (
+            <div class="flex items-center gap-1.5 text-[10px] font-mono text-neutral-400 whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 shrink-0"></span>
+              <span>Link pending</span>
+            </div>
+          )}
 
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium border border-neutral-200 bg-white text-neutral-800 shadow-2xs group-hover:border-neutral-900 group-hover:bg-neutral-900 group-hover:text-white transition-all duration-200">
-            <span>{cert.image ? "View Certificate" : "Verified Badge"}</span>
-            <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </span>
+          {cert.url ? (
+            <a
+              href={cert.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-mono font-medium border border-neutral-200 bg-white text-neutral-800 shadow-2xs hover:border-neutral-900 hover:bg-neutral-900 hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 focus-ring"
+              aria-label={`Verify ${cert.title}`}
+            >
+              <span>Verify</span>
+              <span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+          ) : (
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-mono text-neutral-400 border border-neutral-200 bg-white/60 whitespace-nowrap shrink-0">
+              No link yet
+            </span>
+          )}
         </div>
-      </div>
+      </article>
     ))}
   </div>
 </section>
+
+<style>
+  .cert-carousel::-webkit-scrollbar {
+    height: 6px;
+  }
+  .cert-carousel::-webkit-scrollbar-track {
+    background: #f4f4f5;
+    border-radius: 9999px;
+  }
+  .cert-carousel::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 9999px;
+  }
+  .cert-carousel::-webkit-scrollbar-thumb:hover {
+    background: #71717a;
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>(".cert-filter-btn");
+  const certCards = Array.from(document.querySelectorAll<HTMLElement>(".cert-card"));
+  const carousel = document.getElementById("cert-carousel");
+  const prevBtn = document.getElementById("cert-prev-btn") as HTMLButtonElement | null;
+  const nextBtn = document.getElementById("cert-next-btn") as HTMLButtonElement | null;
+  const rangeLabel = document.getElementById("cert-range-label");
+
+  function getVisibleCards() {
+    return certCards.filter((card) => !card.classList.contains("hidden"));
+  }
+
+  function getStepWidth() {
+    const visible = getVisibleCards();
+    if (!visible.length || !carousel) return 0;
+    const cardWidth = visible[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(carousel).columnGap || "24") || 24;
+    return cardWidth + gap;
+  }
+
+  function updateCarouselState() {
+    if (!carousel) return;
+    const visible = getVisibleCards();
+    const total = visible.length;
+    const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+
+    if (prevBtn) prevBtn.disabled = carousel.scrollLeft <= 2;
+    if (nextBtn) nextBtn.disabled = carousel.scrollLeft >= maxScroll - 2 || total === 0;
+
+    if (rangeLabel) {
+      if (total === 0) {
+        rangeLabel.textContent = "0 of 0";
+        return;
+      }
+      const step = getStepWidth();
+      const visibleCount = step > 0 ? Math.max(1, Math.min(total, Math.round((carousel.clientWidth + 24) / step))) : 1;
+      const startIdx = step > 0 ? Math.min(total - 1, Math.max(0, Math.round(carousel.scrollLeft / step))) : 0;
+      const endIdx = Math.min(total, startIdx + visibleCount);
+      rangeLabel.textContent = startIdx + 1 === endIdx ? `${endIdx} of ${total}` : `${startIdx + 1}–${endIdx} of ${total}`;
+    }
+  }
+
+  function scrollByPage(direction: 1 | -1) {
+    if (!carousel) return;
+    const step = getStepWidth();
+    const cardsPerView = step > 0 ? Math.max(1, Math.floor((carousel.clientWidth + 24) / step)) : 1;
+    carousel.scrollBy({ left: direction * step * cardsPerView, behavior: "smooth" });
+  }
+
+  prevBtn?.addEventListener("click", () => scrollByPage(-1));
+  nextBtn?.addEventListener("click", () => scrollByPage(1));
+  carousel?.addEventListener("scroll", () => requestAnimationFrame(updateCarouselState), { passive: true });
+  window.addEventListener("resize", updateCarouselState);
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.certFilter || "All";
+
+      filterButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute("aria-selected", String(isActive));
+        b.classList.toggle("bg-neutral-900", isActive);
+        b.classList.toggle("border-neutral-900", isActive);
+        b.classList.toggle("text-white", isActive);
+        b.classList.toggle("bg-white", !isActive);
+        b.classList.toggle("border-neutral-200", !isActive);
+        b.classList.toggle("text-neutral-700", !isActive);
+
+        const countBadge = b.querySelector(".cert-filter-count");
+        if (countBadge) {
+          countBadge.classList.toggle("bg-white/20", isActive);
+          countBadge.classList.toggle("text-white", isActive);
+          countBadge.classList.toggle("bg-neutral-100", !isActive);
+          countBadge.classList.toggle("text-neutral-500", !isActive);
+        }
+      });
+
+      certCards.forEach((card) => {
+        const show = selected === "All" || card.dataset.issuer === selected;
+        card.classList.toggle("hidden", !show);
+      });
+
+      if (carousel) carousel.scrollTo({ left: 0, behavior: "smooth" });
+      requestAnimationFrame(updateCarouselState);
+    });
+  });
+
+  // Initial state
+  requestAnimationFrame(updateCarouselState);
+</script>
